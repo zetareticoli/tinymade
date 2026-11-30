@@ -37,7 +37,7 @@ python3 -m http.server 8000
 
 ## The light switch
 
-The switch after "switched on" is a real `button` with `role="switch"`. Clicking it (or pressing Space/Enter) toggles `aria-checked`. CSS handles the three states: off, hover (pointer devices only) and on (black track, orange knob). It also adds `is-on` to `<html>` so the rest of the page can react to it later.
+The switch after "switched on" is a real `button` with `role="switch"`. The page loads with it on (knob at the top). Clicking it (or pressing Space/Enter) toggles `aria-checked`. CSS handles the three states: off, hover (pointer devices only) and on (black track, orange knob). It also adds `is-on` to `<html>` so the rest of the page can react to it later.
 
 ## Fonts and licences
 

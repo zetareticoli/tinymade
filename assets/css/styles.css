@@ -217,13 +217,13 @@ a {
 }
 
 /* ---------- Light switch ---------- */
-/* Sized in em so it scales with the tagline: 26 × 75 px at 72 px. */
+/* Sized in em so it scales with the tagline: 26 × 65 px at 72 px. */
 
 .switch {
   position: relative;
   flex: none;
   width: 0.361em;
-  height: 1.042em;
+  height: 0.9em;
   margin: 0;
   padding: 0;
   border: 0;
@@ -247,7 +247,7 @@ a {
 .switch__knob {
   position: absolute;
   left: 0.051em;
-  top: 0.731em;
+  top: 0.59em;
   width: 0.26em;
   height: 0.26em;
   border-radius: 50%;
@@ -260,7 +260,7 @@ a {
 }
 
 .switch[aria-checked="true"] .switch__knob {
-  transform: translateY(-0.681em);
+  transform: translateY(-0.54em);
   background: var(--switch-knob-on);
 }
 
