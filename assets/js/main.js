@@ -6,12 +6,19 @@
   /* ---------- Light switch ---------- */
 
   var lightSwitch = document.querySelector("[data-switch]");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  var switchTimer;
 
   if (lightSwitch) {
     lightSwitch.addEventListener("click", function () {
       var isOn = lightSwitch.getAttribute("aria-checked") === "true";
       lightSwitch.setAttribute("aria-checked", isOn ? "false" : "true");
-      document.documentElement.classList.toggle("is-on", !isOn);
+      var root = document.documentElement;
+      root.classList.add("is-switching");
+      window.clearTimeout(switchTimer);
+      switchTimer = window.setTimeout(function () { root.classList.remove("is-switching"); }, 900);
+      root.classList.toggle("is-on", !isOn);
+      if (themeColor) themeColor.setAttribute("content", isOn ? "#141414" : "#D9D2C8");
     });
   }
 

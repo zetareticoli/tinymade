@@ -35,12 +35,20 @@
   --color-field: #ECE9E2;
   --color-signal: #FF4F12;
 
+  /* Page theme: these change in dark mode (switch off) */
+  --color-text: var(--color-ink);
+  --color-link: var(--color-muted);
+  --color-hint: var(--color-ink-soft);
+  --color-line: var(--color-rule);
+  --color-focus: var(--color-ink);
+
   /* Switch */
   --switch-track-off: rgb(0 0 0 / 0.07);
   --switch-track-hover: rgb(0 0 0 / 0.2);
   --switch-track-on: #000000;
   --switch-knob-off: #FFFFFF;
   --switch-knob-on: var(--color-signal);
+  --switch-knob-off-dark: #ECE9E2;
 
   /* Type */
   --font-display: "Unbounded", system-ui, sans-serif;
@@ -70,14 +78,14 @@ html {
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-ink);
+  color: var(--color-text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--color-ink);
+  background: var(--color-text);
   color: var(--color-bg);
 }
 
@@ -120,7 +128,7 @@ a {
 .logo {
   display: block;
   line-height: 0;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .logo svg {
@@ -143,7 +151,7 @@ a {
 }
 
 .link {
-  color: var(--color-muted);
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
@@ -192,7 +200,7 @@ a {
   height: 1px;
   margin: 0;
   border: 0;
-  background: var(--color-rule);
+  background: var(--color-line);
 }
 
 .intro-row {
@@ -269,7 +277,7 @@ a {
 }
 
 .switch:focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: 6px;
 }
 
@@ -304,11 +312,11 @@ a {
 }
 
 .field:focus-within {
-  box-shadow: 0 0 0 3px var(--color-ink);
+  box-shadow: 0 0 0 3px var(--color-focus);
 }
 
 .field.is-invalid {
-  box-shadow: 0 0 0 2px var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-focus);
 }
 
 .field__input {
@@ -362,7 +370,7 @@ a {
 
 .button:focus-visible,
 .link:focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -372,7 +380,7 @@ a {
   font-weight: 500;
   line-height: 1.45;
   text-align: center;
-  color: var(--color-ink-soft);
+  color: var(--color-hint);
 }
 
 .signup__message {
@@ -396,8 +404,8 @@ a {
   gap: 14px;
   padding: 14px 22px 14px 16px;
   border-radius: 30px;
-  background: var(--color-ink);
-  color: var(--color-field);
+  background: var(--color-text);
+  color: var(--color-bg);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
@@ -434,18 +442,47 @@ a {
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--color-muted);
+  color: var(--color-link);
 }
 
 .footer p {
   margin: 0;
 }
 
+/* ---------- Dark mode: lights off ---------- */
+/* The page starts with <html class="is-on">. Turning the switch off removes
+   the class and the layout fades to dark. */
+
+html:not(.is-on) {
+  --color-bg: #141414;
+  --color-text: #ECE9E2;
+  --color-link: #B3AEA5;
+  --color-hint: #C9C3BA;
+  --color-line: #3A3835;
+  --color-focus: #ECE9E2;
+  --switch-track-off: rgb(255 255 255 / 0.14);
+  --switch-track-hover: rgb(255 255 255 / 0.26);
+  --switch-knob-off: var(--switch-knob-off-dark);
+  color-scheme: dark;
+}
+
+/* Slow colour fade only while the theme changes (class added by main.js),
+   so normal hovers stay quick. */
+.is-switching body,
+.is-switching .logo,
+.is-switching .link,
+.is-switching .rule,
+.is-switching .signup__hint,
+.is-switching .signup__done,
+.is-switching .footer {
+  transition: background-color 0.6s var(--ease-out) 0.15s, color 0.6s var(--ease-out) 0.15s;
+}
+
 /* ---------- Hover (pointer devices only, so taps don't stick) ---------- */
 
 @media (hover: hover) {
   .link:hover {
-    color: var(--color-ink);
+    color: var(--color-text);
     text-decoration-thickness: 3px;
   }
 
